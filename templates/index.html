@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सरकारी योजना सहायक | Government Scheme Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            left: -200px;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            right: -150px;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 50px) scale(1.1); }
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.2);
+            width: 100%;
+            max-width: 900px;
+            padding: 50px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #1e3c72, #7e22ce);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 10px 30px rgba(30, 60, 114, 0.3);
+            animation: pulse-logo 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-logo {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        h1 {
+            background: linear-gradient(135deg, #1e3c72, #7e22ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 10px;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .language-selector {
+            margin-bottom: 35px;
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .language-selector:hover {
+            border-color: #1e3c72;
+            box-shadow: 0 4px 20px rgba(30, 60, 114, 0.1);
+        }
+        
+        .language-selector label {
+            display: block;
+            margin-bottom: 12px;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        .language-selector select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        
+        .language-selector select:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 4px rgba(30, 60, 114, 0.1);
+        }
+
+        .agent-status {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            border: 2px solid #bae6fd;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .agent-status-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .agent-status-header h3 {
+            color: #0c4a6e;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .status-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            margin-bottom: 10px;
+            font-size: 13px;
+            padding: 8px 0;
+        }
+
+        .status-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .status-label {
+            color: #475569;
+            font-weight: 500;
+        }
+        
+        .status-value {
+            color: #0c4a6e;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .chat-container {
+            height: 480px;
+            overflow-y: auto;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            scroll-behavior: smooth;
+            border: 2px solid #e2e8f0;
+        }
+
+        .chat-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-container::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            animation: messageSlide 0.4s ease-out;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message.bot {
+            align-items: flex-start;
+        }
+        
+        .message.user {
+            align-items: flex-end;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .message.bot .message-avatar {
+            background: linear-gradient(135deg, #1e3c72, #7e22ce);
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        
+        .message-content {
+            max-width: 75%;
+            padding: 16px 20px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            line-height: 1.7;
+            font-size: 14px;
+            position: relative;
+        }
+        
+        .message.bot .message-content {
+            background: white;
+            color: #1e293b;
+            border-bottom-left-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .message.user .message-content {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border-bottom-right-radius: 6px;
+            box-shadow: 0 4px 16px rgba(30, 60, 114, 0.3);
+        }
+        
+        .tools-badge {
+            font-size: 11px;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+            padding: 6px 12px;
+            border-radius: 12px;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(252, 211, 77, 0.3);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .mic-button {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #1e3c72, #7e22ce);
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px rgba(30, 60, 114, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mic-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .mic-button:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .mic-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(30, 60, 114, 0.5);
+        }
+        
+        .mic-button:active {
+            transform: translateY(-1px);
+        }
+        
+        .mic-button.recording {
+            animation: recording-pulse 1.5s infinite;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+        }
+        
+        @keyframes recording-pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 8px 24px rgba(220, 38, 38, 0.4);
+            }
+            50% { 
+                transform: scale(1.08);
+                box-shadow: 0 12px 32px rgba(220, 38, 38, 0.6);
+            }
+        }
+        
+        .start-button {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72, #7e22ce);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 24px rgba(30, 60, 114, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(30, 60, 114, 0.4);
+        }
+
+        .start-button:active {
+            transform: translateY(-1px);
+        }
+        
+        .status-message {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 15px;
+            min-height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #1e3c72;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .chat-container {
+                height: 400px;
+            }
+
+            .message-content {
+                max-width: 85%;
+                font-size: 13px;
+            }
+
+            .mic-button {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🏛️</div>
+            <p class="subtitle">Voice-First Agentic AI System for Government Scheme Assistance</p>
+        </div>
+        
+        <div class="language-selector">
+            <label for="languageSelect">🌐 Select Your Language
+            <select id="languageSelect">
+                <option value="hindi">🇮🇳 हिंदी (Hindi)</option>
+                <option value="tamil">🇮🇳 தமிழ் (Tamil)</option>
+                <option value="telugu">🇮🇳 తెలుగు (Telugu)</option>
+                <option value="kannada">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+                <option value="malayalam">🇮🇳 മലയാളം (Malayalam)</option>
+                <option value="bengali">🇮🇳 বাংলা (Bengali)</option>
+                <option value="marathi">🇮🇳 मराठी (Marathi)</option>
+                <option value="odia">🇮🇳 ଓଡ଼ିଆ (Odia)</option>
+            </select>
+        </div>
+
+        <button class="start-button" id="startBtn" onclick="startSession()">
+            <span>🎙️</span>
+            <span>Start Voice Conversation
+        </button>
+        
+        <div class="agent-status" id="agentStatus" style="display: none;">
+            <div class="agent-status-header">
+                <div class="status-indicator"></div>
+                <h3>🔄 Agent Status Monitor</h3>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Current State:</span>
+                <span class="status-value" id="stateValue">INITIALIZING</span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Info Collected:</span>
+                <span class="status-value" id="infoValue">0 fields</span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Tools Executed:</span>
+                <span class="status-value" id="toolsValue">None</span>
+            </div>
+        </div>
+        
+        <div class="chat-container" id="chatContainer" style="display: none;"></div>
+        
+        <div class="controls" id="controls" style="display: none;">
+            <button 
+                class="mic-button" 
+                id="micBtn" 
+                onclick="toggleRecording()"
+            >
+                🎤
+            </button>
+        </div>
+        
+        <div class="status-message" id="statusMessage"></div>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin;
+        let sessionId = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let currentLanguage = 'hindi';
+        let allToolsUsed = new Set();
+
+        async function startSession() {
+            sessionId = 'session_' + Date.now();
+            currentLanguage = document.getElementById('languageSelect').value;
+            
+            try {
+                updateStatus('🔄 Initializing AI agent...', true);
+                
+                const response = await fetch(`${API_URL}/start_session`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        language: currentLanguage
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    document.getElementById('startBtn').style.display = 'none';
+                    document.getElementById('languageSelect').disabled = true;
+                    document.getElementById('agentStatus').style.display = 'block';
+                    document.getElementById('chatContainer').style.display = 'block';
+                    document.getElementById('controls').style.display = 'flex';
+                    
+                    addMessage('bot', data.message);
+                    updateAgentStatus(data.agent_state);
+                    
+                    if (data.audio) {
+                        playAudio(data.audio);
+                    }
+                    
+                    updateStatus('🎙️ Click microphone to speak');
+                } else {
+                    updateStatus('❌ Error: ' + (data.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                updateStatus('❌ Error: ' + error.message);
+            }
+        }
+
+        async function toggleRecording() {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+                audioChunks = [];
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = async () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    await transcribeAudio(audioBlob);
+                };
+                
+                mediaRecorder.start();
+                isRecording = true;
+                document.getElementById('micBtn').classList.add('recording');
+                updateStatus('🔴 Recording... Click again to stop');
+                
+            } catch (error) {
+                updateStatus('❌ Error accessing microphone: ' + error.message);
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isRecording = false;
+                document.getElementById('micBtn').classList.remove('recording');
+                updateStatus('⚙️ Processing your speech...', true);
+            }
+        }
+
+        async function transcribeAudio(audioBlob) {
+            try {
+                const reader = new FileReader();
+                reader.readAsDataURL(audioBlob);
+                
+                reader.onloadend = async () => {
+                    const base64Audio = reader.result.split(',')[1];
+                    
+                    const response = await fetch(`${API_URL}/transcribe_audio`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            audio: base64Audio,
+                            language: currentLanguage
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        addMessage('user', data.transcript);
+                        await sendMessage(data.transcript);
+                    } else {
+                        updateStatus('⚠️ Could not understand speech. Please try again.');
+                    }
+                };
+            } catch (error) {
+                updateStatus('❌ Error: ' + error.message);
+            }
+        }
+
+        async function sendMessage(message) {
+            try {
+                updateStatus('Agent is thinking...', true);
+                
+                const response = await fetch(`${API_URL}/send_message`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        message: message
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    addMessage('bot', data.message, data.tools_used);
+                    updateAgentStatus(data.agent_state);
+                    
+                    if (data.tools_used) {
+                        data.tools_used.forEach(tool => allToolsUsed.add(tool));
+                        document.getElementById('toolsValue').textContent = 
+                            Array.from(allToolsUsed).join(', ') || 'None';
+                    }
+                    
+                    if (data.audio) {
+                        playAudio(data.audio);
+                    }
+                    
+                    updateStatus('🎙️ Click microphone to respond');
+                }
+            } catch (error) {
+                updateStatus('❌ Error: ' + error.message);
+            }
+        }
+
+        function addMessage(type, content, tools = []) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = type === 'bot' ? '🤖' : '👤';
+            messageDiv.appendChild(avatar);
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = content;
+            messageDiv.appendChild(contentDiv);
+            
+            if (tools && tools.length > 0) {
+                const toolsBadge = document.createElement('div');
+                toolsBadge.className = 'tools-badge';
+                toolsBadge.innerHTML = '🛠️ Tools: ' + tools.join(', ');
+                messageDiv.appendChild(toolsBadge);
+            }
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function updateAgentStatus(agentState) {
+            if (agentState) {
+                document.getElementById('stateValue').textContent = agentState.state;
+                
+                const infoCount = Object.keys(agentState.user_info || {}).length;
+                const infoFields = Object.keys(agentState.user_info || {}).join(', ') || 'None';
+                document.getElementById('infoValue').textContent = 
+                    infoCount > 0 ? `${infoCount} fields: ${infoFields}` : '0 fields';
+            }
+        }
+
+        function updateStatus(message, showLoader = false) {
+            const statusEl = document.getElementById('statusMessage');
+            if (showLoader) {
+                statusEl.innerHTML = `<div class="loading"></div><span>${message}</span>`;
+            } else {
+                statusEl.textContent = message;
+            }
+        }
+
+        function playAudio(audioBase64) {
+            try {
+                const audio = new Audio('data:audio/mp3;base64,' + audioBase64);
+                audio.play().catch(err => {
+                    console.error('Audio playback error:', err);
+                });
+            } catch (error) {
+                console.error('Audio creation error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

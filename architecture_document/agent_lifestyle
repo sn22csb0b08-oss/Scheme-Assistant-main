@@ -1,0 +1,20 @@
+```
+START
+  ↓
+GREETING ────────────────────┐
+  ↓                          │
+COLLECTING_INFO ←────────────┤ (loop until complete)
+  ↓ (has age, state, income) │
+CHECKING_ELIGIBILITY         │
+  ↓                          │
+PROVIDING_DETAILS ←──────────┘ (loop for questions)
+  ↓ (user satisfied)
+COMPLETE
+```
+
+**States:**
+- **GREETING**: Welcome, explain purpose, request info
+- **COLLECTING_INFO**: Extract age/state/income from conversation
+- **CHECKING_ELIGIBILITY**: Call EligibilityChecker tool
+- **PROVIDING_DETAILS**: Present schemes, answer questions
+- **COMPLETE**: Thank user, end session

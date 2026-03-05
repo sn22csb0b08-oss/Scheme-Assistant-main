@@ -1,0 +1,11 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment & secrets
+.env
+credentials.json
+
+# OS
+.DS_Store
